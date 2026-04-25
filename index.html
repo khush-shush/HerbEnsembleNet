@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicinal Plant Stacking Ensemble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">3 MODEL STACK</p>
+        <h1>Ayurvedic Medicinal Plant Classification Frontend</h1>
+        <p class="hero-text">
+          A polished results dashboard for the notebook-based stacking ensemble built from
+          MobileNetV2, DenseNet121, EfficientNet, and a meta-model trained on stacked predictions.
+        </p>
+        <div class="hero-tags">
+          <span>169 classes</span>
+          <span>32 batch size</span>
+          <span>70/20/10 split</span>
+          <span>110 epochs max</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <p class="panel-kicker">Best test performer</p>
+        <div class="hero-metric">
+          <span class="hero-value" id="best-model-score">85.69%</span>
+          <span class="hero-label" id="best-model-name">EfficientNet</span>
+        </div>
+        <p class="hero-note">
+          Results below are taken from the notebook outputs in
+          <code>3modelstack (1).ipynb</code>.
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card predict-card">
+        <div class="section-heading">
+          <p class="section-kicker">Try It</p>
+          <h2>Upload a plant image and get a placeholder result</h2>
+        </div>
+
+        <div class="predict-grid">
+          <div class="upload-panel">
+            <label for="plant-image" class="upload-dropzone">
+              <input id="plant-image" type="file" accept="image/*">
+              <span class="upload-title">Add leaf or plant image</span>
+              <span class="upload-copy">This is a frontend placeholder for the future model inference step.</span>
+              <span class="upload-pill">Choose image</span>
+            </label>
+
+            <div class="image-preview-shell">
+              <img id="image-preview" class="image-preview hidden" alt="Selected plant preview">
+              <div id="image-preview-empty" class="image-preview-empty">Image preview will appear here</div>
+            </div>
+
+            <div class="upload-meta">
+              <div>
+                <span class="meta-label">Selected file</span>
+                <strong id="selected-file-name">No image selected</strong>
+              </div>
+              <button id="mock-predict-btn" class="predict-btn" type="button">Get Result</button>
+            </div>
+          </div>
+
+          <div class="placeholder-result" id="placeholder-result">
+            <p class="result-kicker">Prediction Placeholder</p>
+            <h3 id="placeholder-class">Awaiting image upload</h3>
+            <p id="placeholder-confidence" class="result-confidence">Confidence will appear here after you choose an image.</p>
+            <div class="result-bars">
+              <div class="result-bar-row">
+                <span>Top prediction</span>
+                <div class="result-bar-track"><div id="result-bar-1" class="result-bar-fill"></div></div>
+              </div>
+              <div class="result-bar-row">
+                <span>Runner-up</span>
+                <div class="result-bar-track"><div id="result-bar-2" class="result-bar-fill alt"></div></div>
+              </div>
+            </div>
+            <p id="placeholder-note" class="placeholder-note">
+              This UI is ready for a real backend later. Right now it shows a styled demo response only.
+            </p>
+            <p id="backend-status" class="backend-status">Backend status: demo mode</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card overview-card">
+        <div class="section-heading">
+          <p class="section-kicker">Overview</p>
+          <h2>Training setup captured from the notebook</h2>
+        </div>
+        <div class="overview-grid" id="overview-grid"></div>
+      </section>
+
+      <section class="card results-card">
+        <div class="section-heading">
+          <p class="section-kicker">Results</p>
+          <h2>Model comparison</h2>
+        </div>
+
+        <div class="chart-wrap">
+          <div id="accuracy-chart" class="accuracy-chart" aria-label="Test accuracy chart"></div>
+        </div>
+
+        <div class="results-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Role</th>
+                <th>Test Accuracy</th>
+                <th>Rank</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card architecture-card">
+        <div class="section-heading">
+          <p class="section-kicker">Architecture</p>
+          <h2>How the stack works</h2>
+        </div>
+        <div class="flow">
+          <div class="flow-step">
+            <strong>1. Dataset pipeline</strong>
+            <span>Images are loaded with <code>image_dataset_from_directory</code> and normalized to <code>x / 255</code>.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. Base learners</strong>
+            <span>MobileNetV2, DenseNet121, and EfficientNet are trained independently on the plant dataset.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. Prediction stacking</strong>
+            <span>Train and test predictions from all three models are horizontally concatenated.</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. Meta-model</strong>
+            <span>A dense classifier learns from the stacked prediction vectors to produce the final output.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card notebook-card">
+        <div class="section-heading">
+          <p class="section-kicker">Notebook Notes</p>
+          <h2>Important metrics and observations from the code</h2>
+        </div>
+        <div class="note-list" id="note-list"></div>
+      </section>
+
+      <section class="card spotlight-card">
+        <div class="section-heading">
+          <p class="section-kicker">Spotlight</p>
+          <h2>Performance snapshot</h2>
+        </div>
+        <div class="spotlight-grid">
+          <article class="spotlight-panel accent-coral">
+            <p class="spotlight-label">Highest accuracy</p>
+            <h3 id="winner-model">EfficientNet</h3>
+            <p id="winner-copy">
+              EfficientNet recorded the strongest test accuracy in the notebook and outperformed the stacked meta-model.
+            </p>
+          </article>
+          <article class="spotlight-panel accent-gold">
+            <p class="spotlight-label">Ensemble takeaway</p>
+            <h3>Meta-model did not beat the top base learner</h3>
+            <p>
+              The stacked classifier achieved 76.98% test accuracy, which was stronger than two base models
+              but below EfficientNet's standalone score.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
